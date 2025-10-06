@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Repas{% endblock %}
+
+{% block body %}
+    <h1>Repas</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ repa.id }}</td>
+            </tr>
+            <tr>
+                <th>PhotoURL</th>
+                <td>{{ repa.photoURL }}</td>
+            </tr>
+            <tr>
+                <th>Qteportion</th>
+                <td>{{ repa.qteportion }}</td>
+            </tr>
+            <tr>
+                <th>Description</th>
+                <td>{{ repa.description }}</td>
+            </tr>
+            <tr>
+                <th>Quartier</th>
+                <td>{{ repa.quartier }}</td>
+            </tr>
+            <tr>
+                <th>LimiteHeure</th>
+                <td>{{ repa.limiteHeure ? repa.limiteHeure|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_repas_index') }}">back to list</a>
+
+    <a href="{{ path('app_repas_edit', {'id': repa.id}) }}">edit</a>
+
+    {{ include('repas/_delete_form.html.twig') }}
+{% endblock %}

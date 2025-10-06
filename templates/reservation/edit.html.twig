@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier la réservation{% endblock %}
+
+{% block body %}
+<div class="container my-5">
+    <h1 class="mb-4 text-center text-primary fw-bold">Modifier la réservation</h1>
+
+    <div class="card shadow-lg p-4 p-md-5">
+        <h2 class="h5 mb-4 text-secondary">Informations de réservation</h2>
+
+        {# Formulaire d'édition #}
+        {{ form_start(form, {'attr': {'class': 'row g-3'}}) }}
+
+        <div class="col-md-6">
+            {{ form_label(form.nom, null, {'label_attr': {'class': 'form-label fw-semibold'}}) }}
+            {{ form_widget(form.nom, {'attr': {'class': 'form-control rounded-pill'}}) }}
+            {{ form_errors(form.nom) }}
+        </div>
+
+        <div class="col-md-6">
+            {{ form_label(form.email, null, {'label_attr': {'class': 'form-label fw-semibold'}}) }}
+            {{ form_widget(form.email, {'attr': {'class': 'form-control rounded-pill'}}) }}
+            {{ form_errors(form.email) }}
+        </div>
+
+        {# Bouton de mise à jour #}
+        <div class="col-12 text-center mt-4">
+            <button type="submit" class="btn btn-success btn-lg px-5 rounded-pill shadow-sm">
+                Mettre à jour
+            </button>
+        </div>
+
+        {{ form_end(form) }}
+    </div>
+
+    {# Bouton retour #}
+    <div class="mt-4 text-center">
+        <a href="{{ path('app_reservation_index') }}" class="btn btn-outline-secondary btn-lg rounded-pill me-2">
+            Retour à la liste
+        </a>
+
+        {# Bouton supprimer #}
+        {{ include('reservation/_delete_form.html.twig') }}
+    </div>
+</div>
+{% endblock %}

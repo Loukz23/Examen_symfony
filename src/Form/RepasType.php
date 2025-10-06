@@ -1,0 +1,29 @@
+<?php
+
+namespace App\Form;
+
+use App\Entity\Repas;
+use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\FormBuilderInterface;
+use Symfony\Component\OptionsResolver\OptionsResolver;
+
+class RepasType extends AbstractType
+{
+    public function buildForm(FormBuilderInterface $builder, array $options): void
+    {
+        $builder
+            ->add('photoURL')
+            ->add('qteportion')
+            ->add('description')
+            ->add('quartier')
+            ->add('limiteHeure')
+        ;
+    }
+
+    public function configureOptions(OptionsResolver $resolver): void
+    {
+        $resolver->setDefaults([
+            'data_class' => Repas::class,
+        ]);
+    }
+}

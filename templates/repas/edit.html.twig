@@ -1,0 +1,271 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier le Repas{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <style>
+        .edit-page {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem 0;
+        }
+
+        .edit-card {
+            border: none;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            background: white;
+        }
+
+        .edit-header {
+            background: linear-gradient(135deg, #e67e22, #d35400);
+            border-bottom: none;
+            padding: 2.5rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .edit-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(45deg);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .edit-header h1 {
+            font-weight: 800;
+            font-size: 2.2rem;
+            position: relative;
+            z-index: 2;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 0.5rem;
+            color: white;
+        }
+
+        .edit-subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 2;
+            color: white;
+            margin-bottom: 0;
+        }
+
+        .edit-body {
+            padding: 3rem;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+
+        .food-decoration {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .food-decoration i {
+            font-size: 2rem;
+            color: rgba(255, 255, 255, 0.9);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .food-decoration i:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+
+        .food-decoration i:nth-child(3) {
+            animation-delay: 1s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .btn-edit-primary {
+            background: linear-gradient(135deg, #e67e22, #d35400);
+            border: none;
+            border-radius: 50px;
+            padding: 1rem 2rem;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: white;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(230, 126, 34, 0.3);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .btn-edit-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(230, 126, 34, 0.4);
+            color: white;
+        }
+
+        .btn-edit-secondary {
+            background: linear-gradient(135deg, #6c757d, #495057);
+            border: none;
+            border-radius: 50px;
+            padding: 1rem 2rem;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: white;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(108, 117, 125, 0.3);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .btn-edit-secondary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(108, 117, 125, 0.4);
+            color: white;
+        }
+
+        .btn-edit-danger {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            border: none;
+            border-radius: 50px;
+            padding: 0.8rem 1.5rem;
+            font-weight: 600;
+            color: white;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-edit-danger:hover {
+            transform: translateY(-2px);
+            color: white;
+        }
+
+        .action-buttons {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            margin-top: 2rem;
+        }
+
+        .delete-section {
+            background: linear-gradient(135deg, #fff5f5, #fed7d7);
+            border: 2px solid #fed7d7;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-top: 2rem;
+            text-align: center;
+        }
+
+        .delete-warning {
+            color: #744210;
+            background: #fefcbf;
+            border: 1px solid #f6e05e;
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        .preview-image {
+            max-width: 200px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin: 1rem 0;
+        }
+
+        .current-image {
+            background: #f7fafc;
+            border: 2px dashed #cbd5e0;
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            margin: 1rem 0;
+        }
+
+        @media (max-width: 768px) {
+            .edit-body {
+                padding: 2rem 1.5rem;
+            }
+            
+            .edit-header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .btn-edit-primary,
+            .btn-edit-secondary {
+                width: 100%;
+                justify-content: center;
+                margin-bottom: 1rem;
+            }
+            
+            .action-buttons .d-flex {
+                flex-direction: column;
+            }
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+<div class="edit-page">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="card edit-card">
+                    <div class="card-header edit-header text-center">
+                        <div class="food-decoration">
+                            <i class="fas fa-edit"></i>
+                            <i class="fas fa-utensils"></i>
+                            <i class="fas fa-pencil-alt"></i>
+                        </div>
+                        <h1 class="mb-2">Modifier le Repas</h1>
+                        <p class="edit-subtitle">Mettez à jour les informations de votre création culinaire</p>
+                    </div>
+                    <div class="card-body edit-body">
+                        {{ include('repas/_form.html.twig', {'button_label': 'Mettre à jour'}) }}
+
+                        <div class="action-buttons">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <a href="{{ path('app_repas_index') }}" class="btn-edit-secondary">
+                                    <i class="fas fa-arrow-left me-2"></i>
+                                    Retour à la liste
+                                </a>
+                                <button type="submit" form="repas-form" class="btn-edit-primary">
+                                    <i class="fas fa-save me-2"></i>
+                                    Mettre à jour
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="delete-section">
+                            <h4 class="text-danger mb-3"><i class="fas fa-exclamation-triangle me-2"></i>Zone de danger</h4>
+                            <div class="delete-warning">
+                                <i class="fas fa-info-circle me-2"></i>
+                                Attention : Cette action est irréversible. Une fois supprimé, le repas ne pourra pas être récupéré.
+                            </div>
+                            {{ include('repas/_delete_form.html.twig') }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
